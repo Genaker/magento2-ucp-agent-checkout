@@ -1,0 +1,13 @@
+<?php
+/**
+ * @category    Genaker
+ * @copyright   Copyright (c) 2026 Genaker
+ *
+ * @var \Genaker\Ucp\Block\Product\View\JsonLd $block
+ */
+?>
+<?php if ($block->shouldDisplay()): ?>
+    <script type="application/ld+json">
+        <?= /* @noEscape */ $block->getJsonLd() ?>
+    </script>
+<?php endif; ?>

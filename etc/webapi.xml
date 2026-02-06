@@ -1,0 +1,67 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @category    Genaker
+ * @copyright   Copyright (c) 2026 Genaker
+ */
+-->
+<routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
+    <!-- UCP Checkout Capability -->
+    <route url="/V1/ucp/checkout" method="POST">
+        <service class="Genaker\Ucp\Api\CheckoutManagementInterface" method="createCheckout"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/ucp/checkout/:checkoutId" method="GET">
+        <service class="Genaker\Ucp\Api\CheckoutManagementInterface" method="getCheckout"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/ucp/checkout/:checkoutId" method="PUT">
+        <service class="Genaker\Ucp\Api\CheckoutManagementInterface" method="updateCheckout"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/ucp/checkout/:checkoutId/complete" method="POST">
+        <service class="Genaker\Ucp\Api\CheckoutManagementInterface" method="completeCheckout"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/ucp/checkout/:checkoutId/cancel" method="POST">
+        <service class="Genaker\Ucp\Api\CheckoutManagementInterface" method="cancelCheckout"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <!-- UCP Order Capability -->
+    <route url="/V1/ucp/webhooks/order" method="POST">
+        <service class="Genaker\Ucp\Api\OrderManagementInterface" method="registerWebhook"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <!-- UCP Identity Linking Capability -->
+    <route url="/V1/ucp/identity/authorize" method="GET">
+        <service class="Genaker\Ucp\Api\IdentityLinkingInterface" method="getAuthorizationUrl"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <route url="/V1/ucp/identity/token" method="POST">
+        <service class="Genaker\Ucp\Api\IdentityLinkingInterface" method="exchangeCodeForToken"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+    <!-- UCP Capability Discovery -->
+    <route url="/V1/ucp/capabilities" method="GET">
+        <service class="Genaker\Ucp\Api\CapabilityDiscoveryInterface" method="getCapabilities"/>
+        <resources>
+            <resource ref="anonymous"/>
+        </resources>
+    </route>
+</routes>

@@ -1,0 +1,29 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @category    Genaker
+ * @copyright   Copyright (c) 2026 Genaker
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- API Interfaces -->
+    <preference for="Genaker\Ucp\Api\CheckoutManagementInterface" type="Genaker\Ucp\Model\CheckoutManagement"/>
+    <preference for="Genaker\Ucp\Api\OrderManagementInterface" type="Genaker\Ucp\Model\OrderManagement"/>
+    <preference for="Genaker\Ucp\Api\IdentityLinkingInterface" type="Genaker\Ucp\Model\IdentityLinking"/>
+    <preference for="Genaker\Ucp\Api\CapabilityDiscoveryInterface" type="Genaker\Ucp\Model\CapabilityDiscovery"/>
+    <preference for="Genaker\Ucp\Api\Data\CheckoutInterface" type="Genaker\Ucp\Model\Data\Checkout"/>
+    
+    <!-- Product Plugin to set native_commerce default -->
+    <type name="Magento\Catalog\Model\Product">
+        <plugin name="genaker_ucp_set_native_commerce_default" type="Genaker\Ucp\Plugin\Product\SetNativeCommerceDefault" sortOrder="10"/>
+    </type>
+    
+    <!-- Console Commands -->
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="ucp_enable_native_commerce" xsi:type="object">Genaker\Ucp\Console\Command\EnableNativeCommerce</item>
+            </argument>
+        </arguments>
+    </type>
+</config>

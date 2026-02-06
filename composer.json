@@ -1,0 +1,45 @@
+{
+    "name": "genaker/module-ucp",
+    "description": "Universal Commerce Protocol (UCP) implementation for Magento 2 - Enable AI-powered shopping experiences",
+    "type": "magento2-module",
+    "license": "MIT",
+    "keywords": [
+        "magento2",
+        "magento",
+        "ucp",
+        "universal-commerce-protocol",
+        "ai-commerce",
+        "ai-shopping",
+        "checkout",
+        "api"
+    ],
+    "authors": [
+        {
+            "name": "Genaker",
+            "email": "info@genaker.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "magento/framework": "*",
+        "magento/module-webapi": "*",
+        "magento/module-quote": "*",
+        "magento/module-sales": "*",
+        "magento/module-customer": "*",
+        "magento/module-store": "*",
+        "magento/module-catalog": "*",
+        "guzzlehttp/guzzle": "^7.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Genaker\\Ucp\\": ""
+        }
+    },
+    "support": {
+        "issues": "https://github.com/genaker/module-ucp/issues",
+        "source": "https://github.com/genaker/module-ucp"
+    }
+}

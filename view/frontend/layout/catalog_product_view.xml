@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * @category    Genaker
+ * @copyright   Copyright (c) 2026 Genaker
+ */
+-->
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <head>
+        <block class="Genaker\Ucp\Block\Product\View\JsonLd" name="ucp.product.jsonld" template="Genaker_Ucp::product/view/jsonld.phtml"/>
+    </head>
+</page>
